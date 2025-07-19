@@ -69,7 +69,7 @@ server
         .WithPath("/graphql")
         .UsingPost()
         .WithGraphQLSchema(TestSchemaQueryStudentById)
-        .WithBody(new WildcardMatcher("\"sid\": \"1\""))
+        .WithBody(new JsonPartialWildcardMatcher("{ \"variables\": { \"sid\": \"1\" } }"))
     )
     .WithTitle("Student found")
     .RespondWith(Response.Create()
